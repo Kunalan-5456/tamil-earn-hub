@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamil Earn Hub</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f5fa;color:#222}
+header{background:#087bc1;color:white;padding:25px 20px;border-radius:0 0 22px 22px}
+header h2{margin:0 0 8px}
+.balance{background:white;margin:20px;padding:20px;border-radius:15px;box-shadow:0 2px 10px #ddd}
+.balance h1{color:#087bc1}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px}
+.card{background:white;border-radius:14px;padding:22px 10px;text-align:center;box-shadow:0 2px 8px #ddd;cursor:pointer}
+.card b{display:block;margin-top:8px}
+button{background:#087bc1;color:white;border:0;padding:12px 20px;border-radius:9px}
+#content{padding:20px}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h2>🇮🇳 Tamil Earn Hub</h2>
+<p>Welcome to your earning dashboard!</p>
+</header>
+
+<div class="balance">
+<p>Demo Points Balance</p>
+<h1 id="points">0 Points</h1>
+<small>Demo points only – No cash value</small>
+</div>
+
+<nav>
+<div class="card" onclick="show('home')">🏠<b>Home</b></div>
+<div class="card" onclick="show('tasks')">📝<b>Tasks</b></div>
+<div class="card" onclick="show('wallet')">👛<b>My Wallet</b></div>
+<div class="card" onclick="show('profile')">👤<b>Profile</b></div>
+</nav>
+
+<div id="content">
+<h3>Welcome!</h3>
+<p>Explore Tamil Earn Hub.</p>
+</div>
+
+<footer>© 2026 Tamil Earn Hub</footer>
+
+<script>
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+function show(page){
+const content=document.getElementById("content");
+if(page==="home"){
+content.innerHTML="<h3>Welcome!</h3><p>Welcome to Tamil Earn Hub.</p>";
+}
+if(page==="tasks"){
+content.innerHTML="<h3>Available Tasks</h3><p>No verified tasks available yet.</p><p>New tasks will appear here after admin approval.</p>";
+}
+if(page==="wallet"){
+content.innerHTML="<h3>My Wallet</h3><p>Demo points: <b>0</b></p><p>Cash withdrawals are not enabled.</p>";
+}
+if(page==="profile"){
+const user=tg?.initDataUnsafe?.user;
+content.innerHTML="<h3>My Profile</h3><p>Name: "+(user?.first_name||"Telegram User")+"</p><p>Account status: Demo</p>";
+}
+}
+</script>
+</body>
+</html>
