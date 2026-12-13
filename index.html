@@ -68,6 +68,100 @@ const user=tg?.initDataUnsafe?.user;
 content.innerHTML="<h3>My Profile</h3><p>Name: "+(user?.first_name||"Telegram User")+"</p><p>Account status: Demo</p>";
 }
 }
+
+<script>
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+// உங்கள் Apps Script Web App URL-ஐ இங்கே சேர்க்கவும்
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbz9T6bXz0GgcNIXWvCJUdPShdoSXv30H5ksimOb5vO0kSDUCffp5LnTfLQt_v2BCviy/exec";
+
+async function backendRequest(action) {
+  if (!tg?.initData) {
+    throw new Error("Telegram app-ல் திறக்கவும்");
+  }
+
+  const response = await fetch(BACKEND_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "text/plain;charset=UTF-8"
+    },
+    body: JSON.stringify({
+      action: action,
+      initData: tg.initData
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error("Backend connection failed");
+  }
+
+  return await response.json();
+}
+
+async function registerUser() {
+  try {
+    const result = await backendRequest("register");
+    if (result.success) {
+      console.log("User registered successfully");
+    }
+  } catch (error) {
+    console.error("Registration:", error.message);
+  }
+}
+
+async function loadBalance() {
+  try {
+    const result = await backendRequest("balance");
+
+    if (result.success) {
+      document.getElementById("points").textContent =
+        result.balance + " Points";
+    }
+  } catch (error) {
+    console.error("Balance:", error.message);
+  }
+}
+
+function show(page) {
+  const content = document.getElementById("content");
+
+  if (page === "home") {
+    content.innerHTML =
+      "<h3>Welcome!</h3><p>Welcome to Tamil Earn Hub.</p>";
+  }
+
+  if (page === "tasks") {
+    content.innerHTML =
+      "<h3>Available Tasks</h3><p>No verified tasks available yet.</p>";
+  }
+
+  if (page === "wallet") {
+    content.innerHTML =
+      "<h3>My Wallet</h3><p>Points balance: " +
+      document.getElementById("points").textContent +
+      "</p><p>Cash withdrawals are not enabled.</p>";
+  }
+
+  if (page === "profile") {
+    const user = tg?.initDataUnsafe?.user;
+    const name = document.createElement("p");
+    name.textContent = "Name: " +
+      (user?.first_name || "Telegram User");
+
+    content.innerHTML = "<h3>My Profile</h3>";
+    content.appendChild(name);
+    content.insertAdjacentHTML(
+      "beforeend",
+      "<p>Account status: Demo</p>"
+    );
+  }
+}
+
+if (tg?.initData) {
+  registerUser();
+  loadBalance();
+}
 </script>
-</body>
-</html>
+
